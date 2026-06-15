@@ -1,0 +1,77 @@
+<nav class="navbar" [class.scrolled]="isScrolled()" [class.menu-open]="mobileMenuOpen()">
+  <div class="container-fluid px-3 px-lg-5">
+
+    <!-- Logo -->
+    <a class="navbar-brand" (click)="navigateTo('hero')">
+      <div class="brand-logo">
+        <span class="brand-icon">
+          <i class="bi bi-code-square"></i>
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">{{ profile().name.split(' ')[0] }}<span class="accent">.</span></span>
+          <span class="brand-tagline">Full Stack &amp; AI Dev</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="nav-links d-none d-lg-flex">
+      @for (item of navItems; track item.sectionId) {
+        <li>
+          <a
+            class="nav-link"
+            [class.active]="activeSection() === item.sectionId"
+            (click)="navigateTo(item.sectionId)">
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+        <div class="toggle-track" [class.dark]="isDark()">
+          <div class="toggle-thumb">
+            <i class="bi" [class.bi-moon-stars-fill]="isDark()" [class.bi-sun-fill]="!isDark()"></i>
+          </div>
+        </div>
+      </button>
+
+      <!-- Resume CTA (desktop) -->
+      <a href="assets/resume.pdf" target="_blank" class="btn-resume d-none d-lg-flex">
+        <i class="bi bi-download me-2"></i>Resume
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger d-lg-none" (click)="toggleMobileMenu()" [attr.aria-label]="mobileMenuOpen() ? 'Close menu' : 'Open menu'">
+        <span class="bar" [class.open]="mobileMenuOpen()"></span>
+        <span class="bar" [class.open]="mobileMenuOpen()"></span>
+        <span class="bar" [class.open]="mobileMenuOpen()"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" [class.open]="mobileMenuOpen()">
+    <div class="mobile-menu-inner">
+      @for (item of navItems; track item.sectionId; let i = $index) {
+        <a
+          class="mobile-nav-link"
+          [class.active]="activeSection() === item.sectionId"
+          (click)="navigateTo(item.sectionId)"
+          [style.animation-delay]="(i * 0.06) + 's'">
+          <i class="bi {{ item.icon }} me-3"></i>
+          {{ item.label }}
+          <i class="bi bi-chevron-right ms-auto"></i>
+        </a>
+      }
+      <div class="mobile-resume mt-3">
+        <a href="assets/resume.pdf" target="_blank" class="btn-gradient w-100 text-center">
+          <i class="bi bi-download me-2"></i>Download Resume
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

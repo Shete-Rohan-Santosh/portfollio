@@ -1,0 +1,112 @@
+<section id="about" class="section section-alt">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="section-badge">About Me</span>
+      <h2 class="section-title">Turning Ideas Into Reality</h2>
+      <p class="section-subtitle">Full Stack developer with a passion for AI-driven solutions and pixel-perfect UIs</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="row gy-5 align-items-start">
+
+      <!-- Left: Profile Card -->
+      <div class="col-12 col-lg-5 reveal-left">
+        <div class="profile-card glass-card p-4">
+          <!-- Avatar -->
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div class="profile-badge">
+              <i class="bi bi-patch-check-fill"></i> Available
+            </div>
+          </div>
+
+          <!-- Info -->
+          <h3 class="profile-name">{{ profile().name }}</h3>
+          <p class="profile-title">{{ profile().title }}</p>
+
+          <div class="profile-meta">
+            <div class="meta-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <span>{{ profile().location }}</span>
+            </div>
+            <div class="meta-item">
+              <i class="bi bi-envelope-fill"></i>
+              <a [href]="'mailto:' + profile().email">{{ profile().email }}</a>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="profile-tags">
+            <span class="tech-badge">Full Stack .NET</span>
+            <span class="tech-badge">Angular Expert</span>
+            <span class="tech-badge">AI / Data Science</span>
+            <span class="tech-badge">Cloud (Azure)</span>
+            <span class="tech-badge">Microservices</span>
+          </div>
+
+          <div class="profile-actions">
+            <a href="assets/resume.pdf" target="_blank" class="btn-gradient">
+              <i class="bi bi-download me-2"></i>Download CV
+            </a>
+            <a (click)="navigateTo('contact')" class="btn-outline-gradient">
+              <i class="bi bi-chat-dots me-2"></i>Contact Me
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Content -->
+      <div class="col-12 col-lg-7 reveal-right">
+
+        <!-- Summary -->
+        <div class="about-summary">
+          <h3 class="about-heading">Professional Summary</h3>
+          <p class="about-text">{{ profile().summary }}</p>
+        </div>
+
+        <!-- Education -->
+        <div class="about-education">
+          <h4 class="about-subheading">
+            <i class="bi bi-mortarboard-fill me-2"></i>Education
+          </h4>
+          <div class="education-cards">
+            @for (edu of profile().education; track edu.degree) {
+              <div class="edu-card glass-card p-3">
+                <div class="edu-icon">
+                  <i class="bi {{ edu.icon }}"></i>
+                </div>
+                <div class="edu-info">
+                  <h5 class="edu-degree">{{ edu.degree }}</h5>
+                  <p class="edu-institution">{{ edu.institution }}</p>
+                  <div class="edu-meta">
+                    <span class="edu-year"><i class="bi bi-calendar3"></i>{{ edu.year }}</span>
+                    @if (edu.grade) {
+                      <span class="edu-grade"><i class="bi bi-star-fill"></i>{{ edu.grade }}</span>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          @for (stat of profile().stats; track stat.label) {
+            <div class="stat-card glass-card">
+              <div class="stat-icon">
+                <i class="bi {{ stat.icon }}"></i>
+              </div>
+              <div class="stat-value">{{ stat.value }}<span>{{ stat.suffix }}</span></div>
+              <div class="stat-label">{{ stat.label }}</div>
+            </div>
+          }
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

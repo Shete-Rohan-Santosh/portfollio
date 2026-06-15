@@ -1,0 +1,127 @@
+<section id="hero" class="hero-section">
+  <!-- Animated Background -->
+  <div class="hero-bg">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="container h-100">
+    <div class="hero-content">
+
+      <!-- Text Side -->
+      <div class="hero-text animate-fadeInLeft">
+        <!-- Available Badge -->
+        <div class="available-badge">
+          <span class="status-dot"></span>
+          <span>Available for Opportunities</span>
+        </div>
+
+        <!-- Greeting -->
+        <p class="hero-greeting">Hello, I'm</p>
+
+        <!-- Name -->
+        <h1 class="hero-name gradient-text">{{ profile().name }}</h1>
+
+        <!-- Typewriter Role -->
+        <div class="hero-role">
+          <span class="role-text">{{ currentRole() }}</span>
+          <span class="cursor" [class.visible]="showCursor()">|</span>
+        </div>
+
+        <!-- Bio -->
+        <p class="hero-bio">{{ profile().bio }}</p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-ctas">
+          <a (click)="scrollToProjects()" class="btn-gradient btn-lg-hero">
+            <i class="bi bi-folder2-open me-2"></i>View Projects
+          </a>
+          <a href="assets/resume.pdf" target="_blank" class="btn-outline-gradient btn-lg-hero">
+            <i class="bi bi-download me-2"></i>Download CV
+          </a>
+          <a (click)="navigateTo('contact')" class="btn-ghost">
+            <i class="bi bi-chat-dots me-2"></i>Let's Talk
+          </a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="hero-socials">
+          <span class="social-label">Connect</span>
+          <div class="social-divider"></div>
+          @for (link of profile().socialLinks.slice(0,4); track link.platform) {
+            <a [href]="link.url" target="_blank" class="social-btn" [attr.aria-label]="link.platform">
+              <i class="bi {{ link.icon }}"></i>
+            </a>
+          }
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="hero-stats">
+          @for (stat of profile().stats; track stat.label) {
+            <div class="stat-item">
+              <div class="stat-value">{{ stat.value }}<span class="stat-suffix">{{ stat.suffix }}</span></div>
+              <div class="stat-label">{{ stat.label }}</div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Visual Side -->
+      <div class="hero-visual animate-fadeInRight">
+        <!-- Avatar Card -->
+        <div class="avatar-wrapper animate-float">
+          <div class="avatar-glow"></div>
+          <div class="avatar-ring"></div>
+          <div class="avatar-card">
+            <div class="avatar-placeholder">
+              <i class="bi bi-person-fill"></i>
+            </div>
+          </div>
+
+          <!-- Floating Tech Pills -->
+          <div class="floating-pill pill-1">
+            <i class="bi bi-microsoft"></i>.NET 8
+          </div>
+          <div class="floating-pill pill-2">
+            <i class="bi bi-code-slash"></i>Angular 21
+          </div>
+          <div class="floating-pill pill-3">
+            <i class="bi bi-cpu"></i>AI / ML
+          </div>
+          <div class="floating-pill pill-4">
+            <i class="bi bi-cloud-fill"></i>Azure
+          </div>
+        </div>
+
+        <!-- Code Snippet Card -->
+        <div class="code-card">
+          <div class="code-header">
+            <div class="code-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="code-title">developer.ts</span>
+          </div>
+          <pre class="code-body"><code><span class="kw">const</span> <span class="var">developer</span> = &#123;
+  <span class="prop">name</span>: <span class="str">"Rohan Shete"</span>,
+  <span class="prop">stack</span>: [<span class="str">".NET"</span>, <span class="str">"Angular"</span>],
+  <span class="prop">ai</span>: <span class="bool">true</span>,
+  <span class="prop">coffee</span>: <span class="num">Infinity</span>
+&#125;;</code></pre>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator" (click)="navigateTo('about')">
+    <span class="scroll-text">Scroll Down</span>
+    <div class="scroll-arrow">
+      <i class="bi bi-chevron-down"></i>
+    </div>
+  </div>
+</section>

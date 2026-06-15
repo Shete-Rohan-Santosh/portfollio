@@ -1,11 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <title>Portfollio</title>
+  <title>Rohan Shete | Full Stack .NET & Angular Developer | AI/Data Scientist</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rohan Shete - Full Stack .NET & Angular Developer and AI/Data Scientist based in Pune, India. Building scalable enterprise applications with AI capabilities.">
+  <meta name="keywords" content="Rohan Shete, Full Stack Developer, .NET Developer, Angular Developer, AI Engineer, Data Scientist, Pune, India">
+  <meta name="author" content="Rohan Shete">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Rohan Shete | Full Stack .NET & Angular Developer">
+  <meta property="og:description" content="Building scalable enterprise apps with .NET, Angular & AI capabilities">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rohan Shete | Full Stack Developer">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://api.dicebear.com">
+
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Theme: prevent FOUC -->
+  <script>
+    (function(){
+      const theme = localStorage.getItem('portfolio-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

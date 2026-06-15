@@ -1,0 +1,302 @@
+// ── Header / Navbar ────────────────────────────────────────────────────────
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-fixed);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  transition: all var(--transition-base);
+  background: transparent;
+
+  .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 1rem;
+  }
+
+  &.scrolled {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glass);
+    box-shadow: var(--shadow-sm);
+    height: 62px;
+  }
+}
+
+// ── Brand ──────────────────────────────────────────────────────────────────
+.navbar-brand {
+  cursor: pointer;
+  text-decoration: none;
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 4px 15px rgba(108,99,255,0.4);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-primary);
+
+    .accent { color: var(--primary); }
+  }
+
+  .brand-tagline {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+}
+
+// ── Desktop Nav Links ──────────────────────────────────────────────────────
+.nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  .nav-link {
+    position: relative;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-full);
+      transition: width var(--transition-base);
+    }
+
+    &:hover {
+      color: var(--primary);
+      background: rgba(108,99,255,0.08);
+    }
+
+    &.active {
+      color: var(--primary);
+      font-weight: 600;
+
+      &::after { width: 70%; }
+    }
+  }
+}
+
+// ── Nav Actions ────────────────────────────────────────────────────────────
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+// ── Theme Toggle ───────────────────────────────────────────────────────────
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  .toggle-track {
+    position: relative;
+    width: 52px;
+    height: 26px;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+    display: flex;
+    align-items: center;
+    padding: 2px;
+
+    &.dark {
+      background: rgba(108,99,255,0.2);
+      border-color: var(--primary);
+    }
+  }
+
+  .toggle-thumb {
+    position: absolute;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    transition: all var(--transition-spring);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.65rem;
+    box-shadow: 0 2px 8px rgba(108,99,255,0.4);
+
+    .toggle-track.dark & {
+      left: calc(100% - 23px);
+    }
+  }
+}
+
+// ── Resume Button ──────────────────────────────────────────────────────────
+.btn-resume {
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 1.1rem;
+  background: var(--gradient-primary);
+  color: white !important;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-spring);
+  box-shadow: 0 3px 12px rgba(108,99,255,0.35);
+  white-space: nowrap;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(108,99,255,0.5);
+  }
+}
+
+// ── Hamburger ──────────────────────────────────────────────────────────────
+.hamburger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+
+  &:hover { background: rgba(108,99,255,0.1); }
+
+  .bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-base);
+    transform-origin: center;
+
+    &:nth-child(1).open {
+      transform: translateY(7px) rotate(45deg);
+    }
+    &:nth-child(2).open {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    &:nth-child(3).open {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+// ── Mobile Menu ────────────────────────────────────────────────────────────
+.mobile-menu {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.open {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .mobile-menu-inner {
+    padding: 1rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  animation: fadeInLeft 0.3s ease both;
+
+  &:hover,
+  &.active {
+    background: rgba(108,99,255,0.1);
+    color: var(--primary);
+  }
+
+  &.active { font-weight: 600; }
+}
+
+.mobile-resume .btn-gradient {
+  display: block;
+  padding: 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: white;
+}
+
+@media (max-width: 992px) {
+  .navbar.menu-open { background: var(--bg-glass); backdrop-filter: blur(20px); }
+}

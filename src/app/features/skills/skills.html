@@ -1,0 +1,87 @@
+<section id="skills" class="section">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="section-badge">Skills</span>
+      <h2 class="section-title">Technical Expertise</h2>
+      <p class="section-subtitle">A comprehensive toolkit spanning full-stack development, AI/ML, and cloud infrastructure</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Category Filters -->
+    <div class="skills-filter reveal">
+      @for (cat of categoryNames(); track cat) {
+        <button
+          class="filter-btn"
+          [class.active]="activeCategory() === cat"
+          (click)="setCategory(cat)">
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <!-- Skill Categories Grid -->
+    <div class="skills-grid">
+      @for (category of filtered(); track category.name; let i = $index) {
+        <div class="skill-category-card glass-card reveal" [style.animation-delay]="(i * 0.1) + 's'">
+
+          <!-- Category Header -->
+          <div class="category-header">
+            <div class="category-icon">
+              <i class="bi {{ category.icon }}"></i>
+            </div>
+            <div>
+              <h4 class="category-name">{{ category.name }}</h4>
+              <p class="category-desc">{{ category.description }}</p>
+            </div>
+          </div>
+
+          <!-- Skills List -->
+          <div class="skills-list">
+            @for (skill of category.skills; track skill.id; let si = $index) {
+              <div class="skill-item" [style.animation-delay]="(si * 0.05) + 's'">
+                <div class="skill-header">
+                  <div class="skill-info">
+                    <span class="skill-icon" [style.background]="skill.color + '20'" [style.color]="skill.color">
+                      <i class="bi {{ skill.icon }}"></i>
+                    </span>
+                    <span class="skill-name">{{ skill.name }}</span>
+                    @if (skill.yearsExp) {
+                      <span class="skill-exp">{{ skill.yearsExp }}y</span>
+                    }
+                  </div>
+                  <div class="skill-right">
+                    <span class="skill-level-badge" [class]="'level-' + skill.levelLabel.toLowerCase()">
+                      {{ skill.levelLabel }}
+                    </span>
+                    <span class="skill-percent">{{ skill.level }}%</span>
+                  </div>
+                </div>
+
+                <div class="skill-progress-track">
+                  <div
+                    class="skill-progress-bar"
+                    [attr.data-level]="skill.level"
+                    [style.background]="'linear-gradient(90deg, ' + skill.color + ', ' + skill.color + 'aa)'"
+                    [style.transition]="'width 1s ease ' + (si * 0.1) + 's'">
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Tech Logos Cloud -->
+    <div class="tech-cloud reveal">
+      <h4 class="tech-cloud-title">Also Worked With</h4>
+      <div class="tech-cloud-items">
+        @for (tech of ['JWT', 'OAuth', 'Swagger', 'Kubernetes', 'Jest', 'NUnit', 'LINQ', 'EF Core', 'Hangfire', 'Dapper', 'AutoMapper', 'MediatR', 'CQRS', 'gRPC', 'GraphQL']; track tech) {
+          <span class="tech-badge">{{ tech }}</span>
+        }
+      </div>
+    </div>
+
+  </div>
+</section>

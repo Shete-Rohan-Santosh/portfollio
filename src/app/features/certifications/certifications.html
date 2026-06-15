@@ -1,0 +1,69 @@
+<section id="certifications" class="section section-alt">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="section-badge">Credentials</span>
+      <h2 class="section-title">Certifications &amp; Awards</h2>
+      <p class="section-subtitle">Industry-recognized credentials validating expertise across the full technology spectrum</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="certs-grid">
+      @for (cert of certs(); track cert.id; let i = $index) {
+        <div class="cert-card glass-card reveal" [style.animation-delay]="(i * 0.1) + 's'">
+
+          <!-- Card Top -->
+          <div class="cert-top" [style.background]="cert.color + '15'">
+            <div class="cert-icon-wrap">
+              <div class="cert-icon" [style.background]="cert.color + '25'" [style.color]="cert.color">
+                <i class="bi {{ cert.logo }}"></i>
+              </div>
+              <div class="cert-category-tag" [style.color]="cert.color" [style.background]="cert.color + '15'">
+                {{ cert.category }}
+              </div>
+            </div>
+            <div class="verify-badge">
+              <i class="bi bi-patch-check-fill"></i>Verified
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="cert-body">
+            <h4 class="cert-title">{{ cert.title }}</h4>
+            <div class="cert-issuer">
+              <i class="bi bi-building"></i>{{ cert.issuer }}
+            </div>
+
+            <div class="cert-dates">
+              <span class="cert-date">
+                <i class="bi bi-calendar-check"></i>Issued: {{ cert.date }}
+              </span>
+              @if (cert.expiryDate) {
+                <span class="cert-expiry">
+                  <i class="bi bi-clock-history"></i>Expires: {{ cert.expiryDate }}
+                </span>
+              }
+            </div>
+
+            @if (cert.credentialId) {
+              <div class="cert-id">
+                <i class="bi bi-fingerprint"></i>
+                <span>{{ cert.credentialId }}</span>
+              </div>
+            }
+          </div>
+
+          <!-- Card Footer -->
+          @if (cert.credentialUrl) {
+            <div class="cert-footer">
+              <a [href]="cert.credentialUrl" target="_blank" class="cert-verify-btn">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Verify Credential
+              </a>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

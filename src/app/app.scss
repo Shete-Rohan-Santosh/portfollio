@@ -1,0 +1,13 @@
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 0; // header is fixed, hero handles its own padding
+}

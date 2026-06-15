@@ -1,0 +1,154 @@
+<section id="contact" class="section section-alt">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="section-badge">Get In Touch</span>
+      <h2 class="section-title">Let's Work Together</h2>
+      <p class="section-subtitle">Have a project in mind? I'd love to hear about it. Send a message and let's create something amazing.</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="row gy-4 align-items-start">
+
+      <!-- Left: Contact Info -->
+      <div class="col-12 col-lg-4 reveal-left">
+        <div class="contact-info-card glass-card p-4">
+
+          <div class="availability-card">
+            <div class="avail-dot"></div>
+            <div>
+              <h5 class="avail-title">Open to Opportunities</h5>
+              <p class="avail-text">Full-time, Contract &amp; Freelance</p>
+            </div>
+          </div>
+
+          <div class="contact-items">
+            @for (info of contactInfo; track info.label) {
+              <div class="contact-item">
+                <div class="contact-icon" [style.background]="info.color + '20'" [style.color]="info.color">
+                  <i class="bi {{ info.icon }}"></i>
+                </div>
+                <div class="contact-detail">
+                  <span class="contact-label">{{ info.label }}</span>
+                  @if (info.link) {
+                    <a [href]="info.link" target="_blank" class="contact-value link">{{ info.value }}</a>
+                  } @else {
+                    <span class="contact-value">{{ info.value }}</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Social Links -->
+          <div class="contact-socials">
+            <span class="socials-label">Follow Me</span>
+            <div class="socials-row">
+              @for (link of profile().socialLinks; track link.platform) {
+                <a [href]="link.url" target="_blank" class="social-icon" [attr.aria-label]="link.platform">
+                  <i class="bi {{ link.icon }}"></i>
+                </a>
+              }
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="col-12 col-lg-8 reveal-right">
+        <div class="contact-form-card glass-card p-4 p-md-5">
+
+          @if (formStatus() === 'success') {
+            <div class="success-state">
+              <div class="success-icon">
+                <i class="bi bi-check2-circle"></i>
+              </div>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. I'll get back to you within 24 hours.</p>
+              <button class="btn-gradient" (click)="resetForm()">Send Another Message</button>
+            </div>
+          } @else {
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+              <h3 class="form-title">Send a Message</h3>
+
+              <div class="row gy-3">
+                <!-- Name -->
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Full Name <span class="required">*</span></label>
+                  <div class="input-wrap" [class.error]="isInvalid('name')">
+                    <i class="bi bi-person-fill input-icon"></i>
+                    <input type="text" class="form-control" formControlName="name" placeholder="John Doe">
+                  </div>
+                  @if (isInvalid('name')) {
+                    <span class="error-msg">{{ getError('name') }}</span>
+                  }
+                </div>
+
+                <!-- Email -->
+                <div class="col-12 col-md-6">
+                  <label class="form-label">Email Address <span class="required">*</span></label>
+                  <div class="input-wrap" [class.error]="isInvalid('email')">
+                    <i class="bi bi-envelope-fill input-icon"></i>
+                    <input type="email" class="form-control" formControlName="email" placeholder="john@example.com">
+                  </div>
+                  @if (isInvalid('email')) {
+                    <span class="error-msg">{{ getError('email') }}</span>
+                  }
+                </div>
+
+                <!-- Subject -->
+                <div class="col-12">
+                  <label class="form-label">Subject <span class="required">*</span></label>
+                  <div class="input-wrap" [class.error]="isInvalid('subject')">
+                    <i class="bi bi-chat-dots-fill input-icon"></i>
+                    <input type="text" class="form-control" formControlName="subject" placeholder="Project Inquiry / Job Opportunity">
+                  </div>
+                  @if (isInvalid('subject')) {
+                    <span class="error-msg">{{ getError('subject') }}</span>
+                  }
+                </div>
+
+                <!-- Message -->
+                <div class="col-12">
+                  <label class="form-label">Message <span class="required">*</span></label>
+                  <div class="input-wrap" [class.error]="isInvalid('message')">
+                    <i class="bi bi-pencil-fill input-icon textarea-icon"></i>
+                    <textarea class="form-control" formControlName="message" rows="5" placeholder="Tell me about your project, timeline, and requirements..."></textarea>
+                  </div>
+                  @if (isInvalid('message')) {
+                    <span class="error-msg">{{ getError('message') }}</span>
+                  }
+                  <div class="char-count">
+                    {{ contactForm.get('message')?.value?.length || 0 }} characters
+                  </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12">
+                  <button
+                    type="submit"
+                    class="btn-gradient submit-btn"
+                    [disabled]="formStatus() === 'loading'">
+                    @if (formStatus() === 'loading') {
+                      <span class="spinner me-2"></span>Sending...
+                    } @else {
+                      <i class="bi bi-send-fill me-2"></i>Send Message
+                    }
+                  </button>
+                  <p class="form-note mt-2">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Your information is safe. I'll never share it with third parties.
+                  </p>
+                </div>
+              </div>
+
+            </form>
+          }
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

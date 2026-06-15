@@ -1,0 +1,101 @@
+<section id="experience" class="section">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="section-badge">Career</span>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">A journey of continuous growth through challenging roles and impactful projects</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      @for (exp of experience(); track exp.id; let i = $index; let last = $last) {
+        <div class="timeline-item" [class.current]="exp.current" [class.reveal-left]="i % 2 === 0" [class.reveal-right]="i % 2 !== 0">
+
+          <!-- Timeline Connector -->
+          <div class="timeline-connector">
+            <div class="timeline-dot" [style.background]="exp.color" [style.box-shadow]="'0 0 0 4px ' + exp.color + '30'">
+              <i class="bi {{ exp.logo }}"></i>
+            </div>
+            @if (!last) {
+              <div class="timeline-line"></div>
+            }
+          </div>
+
+          <!-- Card -->
+          <div class="timeline-card glass-card">
+            <!-- Header -->
+            <div class="exp-header">
+              <div class="exp-company-block">
+                <div class="company-icon" [style.background]="exp.color + '20'" [style.color]="exp.color">
+                  <i class="bi {{ exp.logo }}"></i>
+                </div>
+                <div>
+                  <h4 class="exp-company">{{ exp.company }}</h4>
+                  <div class="exp-meta">
+                    <span class="exp-location"><i class="bi bi-geo-alt"></i>{{ exp.location }}</span>
+                    <span class="exp-type">{{ exp.type }}</span>
+                  </div>
+                </div>
+              </div>
+              @if (exp.current) {
+                <span class="current-badge">
+                  <span class="current-dot"></span>Current
+                </span>
+              }
+            </div>
+
+            <!-- Role & Duration -->
+            <div class="exp-role-block">
+              <h3 class="exp-role">{{ exp.role }}</h3>
+              <div class="exp-duration">
+                <i class="bi bi-calendar-range"></i>
+                {{ exp.startDate }} — {{ exp.endDate }}
+                <span class="duration-badge">{{ getDuration(exp.startDate, exp.endDate) }}</span>
+              </div>
+            </div>
+
+            <!-- Responsibilities (first 3 always visible) -->
+            <ul class="exp-list responsibilities">
+              @for (r of exp.responsibilities.slice(0, 3); track r) {
+                <li><i class="bi bi-arrow-right-circle-fill"></i><span>{{ r }}</span></li>
+              }
+            </ul>
+
+            <!-- Expandable content -->
+            @if (expandedId() === exp.id) {
+              <div class="exp-expanded">
+                @if (exp.responsibilities.length > 3) {
+                  @for (r of exp.responsibilities.slice(3); track r) {
+                    <div class="exp-extra-item"><i class="bi bi-arrow-right-circle-fill"></i><span>{{ r }}</span></div>
+                  }
+                }
+                <h5 class="exp-subheading"><i class="bi bi-trophy-fill text-warning me-2"></i>Key Achievements</h5>
+                <ul class="exp-list achievements">
+                  @for (a of exp.achievements; track a) {
+                    <li><i class="bi bi-check-circle-fill"></i><span>{{ a }}</span></li>
+                  }
+                </ul>
+              </div>
+            }
+
+            <!-- Footer -->
+            <div class="exp-footer">
+              <div class="exp-tech">
+                @for (tech of exp.techStack; track tech) {
+                  <span class="tech-badge">{{ tech }}</span>
+                }
+              </div>
+              <button class="btn-expand" (click)="toggleExpand(exp.id)">
+                {{ expandedId() === exp.id ? 'Show Less' : 'Show More' }}
+                <i class="bi" [class.bi-chevron-down]="expandedId() !== exp.id" [class.bi-chevron-up]="expandedId() === exp.id"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

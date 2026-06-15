@@ -1,0 +1,108 @@
+<section id="testimonials" class="section">
+  <div class="container">
+
+    <div class="section-header reveal">
+      <span class="section-badge">Testimonials</span>
+      <h2 class="section-title">What Clients Say</h2>
+      <p class="section-subtitle">Trusted by engineering leaders and product managers across industries</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="testimonial-carousel reveal"
+         (mouseenter)="pauseAuto()"
+         (mouseleave)="resumeAuto()">
+
+      <!-- Quote Mark -->
+      <div class="quote-mark">
+        <i class="bi bi-quote"></i>
+      </div>
+
+      <!-- Slides -->
+      <div class="carousel-track">
+        @for (t of testimonials(); track t.id; let i = $index) {
+          <div class="testimonial-slide"
+               [class.active]="activeIndex() === i"
+               [class.exiting]="isAnimating() && activeIndex() !== i">
+
+            <div class="testimonial-content">
+              <!-- Stars -->
+              <div class="stars">
+                @for (star of getRating(t.rating); track $index) {
+                  <i class="bi" [class.bi-star-fill]="star" [class.bi-star]="!star"></i>
+                }
+              </div>
+
+              <!-- Message -->
+              <blockquote class="testimonial-message">
+                "{{ t.message }}"
+              </blockquote>
+
+              <!-- Author -->
+              <div class="testimonial-author">
+                <div class="author-avatar">
+                  <img [src]="t.avatar" [alt]="t.name" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                  <div class="avatar-fallback" style="display:none">{{ t.name[0] }}</div>
+                </div>
+                <div class="author-info">
+                  <h5 class="author-name">{{ t.name }}</h5>
+                  <p class="author-role">{{ t.role }} @ <strong>{{ t.company }}</strong></p>
+                  <span class="author-date">{{ t.date }}</span>
+                </div>
+                @if (t.linkedinUrl) {
+                  <a [href]="t.linkedinUrl" target="_blank" class="linkedin-btn" aria-label="LinkedIn">
+                    <i class="bi bi-linkedin"></i>
+                  </a>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Controls -->
+      <div class="carousel-controls">
+        <button class="carousel-btn" (click)="prev()" aria-label="Previous">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="carousel-dots">
+          @for (t of testimonials(); track t.id; let i = $index) {
+            <button
+              class="dot"
+              [class.active]="activeIndex() === i"
+              (click)="goTo(i)"
+              [attr.aria-label]="'Testimonial ' + (i + 1)">
+            </button>
+          }
+        </div>
+
+        <button class="carousel-btn" (click)="next()" aria-label="Next">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="carousel-progress">
+        <div class="progress-track">
+          <div class="progress-fill" [style.width]="((activeIndex() + 1) / totalCount * 100) + '%'"></div>
+        </div>
+        <span class="progress-label">{{ activeIndex() + 1 }} / {{ totalCount }}</span>
+      </div>
+    </div>
+
+    <!-- All-faces strip -->
+    <div class="testimonial-avatars reveal">
+      @for (t of testimonials(); track t.id; let i = $index) {
+        <button
+          class="avatar-thumb"
+          [class.active]="activeIndex() === i"
+          (click)="goTo(i)"
+          [attr.title]="t.name">
+          <img [src]="t.avatar" [alt]="t.name" loading="lazy">
+        </button>
+      }
+    </div>
+
+  </div>
+</section>
